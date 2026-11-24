@@ -54,7 +54,7 @@ describe('TypeORM Migration Up/Down Reversibility', () => {
     expect(runMigrations.length).toBeGreaterThan(0);
 
     const _executedMigrations = await dataSource.showMigrations();
-    
+
     // Revert all applied migrations down one by one
     while (true) {
       const pending = await dataSource.showMigrations();
@@ -62,7 +62,7 @@ describe('TypeORM Migration Up/Down Reversibility', () => {
         break;
       }
       // Check if there are executed migrations to revert via undo
-      const reverted = await dataSource.undoMigration().catch(() => null);
+      const reverted = await dataSource.undoLastMigration().catch(() => null);
       if (!reverted) {
         break;
       }
