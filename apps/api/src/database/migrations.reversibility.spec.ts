@@ -16,7 +16,9 @@ beforeAll(() => {
     const tableName = tableOrName instanceof Table ? tableOrName.name : tableOrName;
     const cols = index.columnNames.map((c) => `"${c}"`).join(', ');
     const unique = index.isUnique ? 'UNIQUE ' : '';
-    await this.query(`CREATE ${unique}INDEX IF NOT EXISTS "${index.name}" ON "${tableName}" (${cols})`);
+    await this.query(
+      `CREATE ${unique}INDEX IF NOT EXISTS "${index.name}" ON "${tableName}" (${cols})`,
+    );
   };
 
   PostgresQueryRunner.prototype.dropIndex = async function (
